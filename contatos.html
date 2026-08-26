@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contatos — SOS Lava Car</title>
+<meta name="description" content="Fale com a SOS Lava Car. WhatsApp, Instagram e atendimento direto para agendar seu serviço." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ============== RESET & BASE ============== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --azul:#0a3d6b;
+    --azul-claro:#1a6fb8;
+    --azul-glow:#3aa9ff;
+    --prata:#d9e2ec;
+    --prata-escuro:#8a96a4;
+    --grafite:#0a0e14;
+    --grafite-2:#0f141b;
+    --grafite-3:#161c25;
+    --texto:#e8eef6;
+    --texto-dim:#9aa6b4;
+    --acento:#3aa9ff;
+    --acento-2:#74d0ff;
+    --wpp:#25d366;
+    --wpp-2:#1ebe5b;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--grafite);
+    color:var(--texto);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    cursor: none;
+  }
+  a{ color:inherit; text-decoration:none; cursor:none; }
+  button{ font-family:inherit; cursor:none; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background:var(--acento); color:var(--grafite); }
+
+  /* ============== CURSOR CUSTOM ============== */
+  .cursor{
+    position:fixed; top:0; left:0; width:18px; height:18px;
+    border:1.5px solid var(--acento-2);
+    border-radius:50%;
+    pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+    mix-blend-mode:difference;
+    transition:width .25s, height .25s, background .25s, border-color .25s;
+  }
+  .cursor.expand{ width:46px; height:46px; background:rgba(58,169,255,.15); }
+  .cursor-dot{
+    position:fixed; top:0; left:0; width:4px; height:4px;
+    background:var(--acento-2); border-radius:50%;
+    pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+  }
+  @media (hover:none){ .cursor, .cursor-dot{ display:none; } body{ cursor:auto; } a, button{ cursor:pointer; } }
+
+  /* ============== NOISE / GRAIN ============== */
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:200;
+    opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* ============== LOADER ============== */
+  .loader{
+    position:fixed; inset:0; background:var(--grafite);
+    z-index:999; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:24px;
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  .loader.hidden{ opacity:0; visibility:hidden; }
+  .loader-shield{
+    width:120px; height:130px; position:relative;
+    animation:shieldPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes shieldPulse{
+    0%,100%{ transform:scale(1); filter:drop-shadow(0 0 0 rgba(58,169,255,0)); }
+    50%{ transform:scale(1.05); filter:drop-shadow(0 0 30px rgba(58,169,255,.6)); }
+  }
+  .loader-text{
+    font-family:'Bebas Neue', sans-serif; letter-spacing:8px;
+    font-size:18px; color:var(--texto-dim);
+  }
+  .loader-text span{ color:var(--acento); }
+  .loader-bar{
+    width:200px; height:2px; background:#1f2a36; overflow:hidden;
+    position:relative;
+  }
+  .loader-bar::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent, var(--acento), transparent);
+    animation:loaderSlide 1.2s linear infinite;
+  }
+  @keyframes loaderSlide{
+    0%{ transform:translateX(-100%); }
+    100%{ transform:translateX(100%); }
+  }
+
+  /* ============== NAV ============== */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:20px 40px;
+    display:flex; justify-content:space-between; align-items:center;
+    transition:background .4s, padding .4s, backdrop-filter .4s;
+  }
+  .nav.scrolled{
+    background:rgba(10,14,20,.75);
+    backdrop-filter:blur(16px);
+    padding:14px 40px;
+    border-bottom:1px solid rgba(58,169,255,.08);
+  }
+  .nav-brand{
+    display:flex; align-items:center; gap:12px;
+  }
+  .nav-shield{
+    width:36px; height:40px; flex-shrink:0;
+  }
+  .nav-name{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:22px; letter-spacing:3px;
+    line-height:1;
+  }
+  .nav-name small{
+    display:block; font-family:'JetBrains Mono', monospace;
+    font-size:9px; letter-spacing:2px; color:var(--acento);
+    margin-top:2px;
+  }
+  .nav-links{
+    display:flex; gap:38px; align-items:center;
+  }
+  .nav-link{
+    font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--texto-dim); font-weight:500;
+    position:relative; padding:6px 0;
+    transition:color .3s;
+  }
+  .nav-link::after{
+    content:''; position:absolute; bottom:0; left:0;
+    width:0; height:1px; background:var(--acento);
+    transition:width .3s ease;
+  }
+  .nav-link:hover{ color:var(--texto); }
+  .nav-link:hover::after{ width:100%; }
+  .nav-link.active{ color:var(--texto); }
+  .nav-link.active::after{ width:100%; }
+  .nav-cta{
+    padding:10px 20px; font-size:11px; letter-spacing:2px;
+    background:var(--wpp); color:#fff;
+    border:none; font-weight:700; text-transform:uppercase;
+    clip-path:polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    transition:all .3s;
+  }
+  .nav-cta:hover{ background:var(--wpp-2); transform:translateY(-1px); }
+  .nav-burger{ display:none; background:none; border:none; }
+  .nav-burger span{
+    display:block; width:28px; height:2px;
+    background:var(--texto); margin:6px 0;
+    transition:.3s;
+  }
+  @media (max-width: 900px){
+    .nav{ padding:16px 22px; }
+    .nav-links{ display:none; }
+    .nav-burger{ display:block; }
+    .nav-links.open{
+      display:flex; flex-direction:column;
+      position:absolute; top:100%; left:0; right:0;
+      background:rgba(10,14,20,.95); backdrop-filter:blur(20px);
+      padding:30px; gap:22px; border-bottom:1px solid rgba(58,169,255,.1);
+    }
+  }
+
+  /* ============== HERO (compact) ============== */
+  .hero{
+    min-height:60vh; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    padding:160px 60px 120px;
+    text-align:center;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(37,211,102,.10), transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(58,169,255,.18), transparent 50%),
+      linear-gradient(180deg, var(--grafite) 0%, var(--grafite-2) 100%);
+    z-index:-2;
+  }
+  .hero::after{
+    content:''; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(58,169,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(58,169,255,.03) 1px, transparent 1px);
+    background-size:60px 60px;
+    z-index:-1;
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-inner{ position:relative; z-index:2; max-width:900px; }
+  .hero-tag{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--wpp);
+    margin-bottom:30px;
+    opacity:0; animation:fadeUp 1s .4s forwards;
+  }
+  .hero-tag::before{
+    content:''; width:30px; height:1px; background:var(--wpp);
+  }
+  .hero-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(60px, 10vw, 150px);
+    line-height:.85;
+    letter-spacing:-2px;
+    margin-bottom:24px;
+  }
+  .hero-title .line{
+    display:block; overflow:hidden;
+  }
+  .hero-title .line span{
+    display:inline-block;
+    transform:translateY(110%);
+    animation:lineUp 1.2s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero-title .line:nth-child(1) span{ animation-delay:.5s; }
+  .hero-title .line:nth-child(2) span{
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--texto);
+    animation-delay:.7s;
+  }
+  .hero-title .line:nth-child(3) span{
+    color:var(--wpp);
+    -webkit-text-stroke:0;
+    animation-delay:.9s;
+  }
+  @keyframes lineUp{ to{ transform:translateY(0); } }
+  @keyframes fadeUp{ to{ opacity:1; transform:translateY(0); } }
+
+  .hero-sub{
+    font-size:17px; line-height:1.6; color:var(--texto-dim);
+    max-width:600px; margin:0 auto;
+    opacity:0; animation:fadeUp 1s 1.2s forwards;
+    transform:translateY(20px);
+  }
+
+  /* ============== SECTION COMMON ============== */
+  section{ position:relative; }
+  .section-pad{ padding:120px 60px; }
+  .section-tag{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--acento); margin-bottom:24px;
+  }
+  .section-tag::before{ content:''; width:30px; height:1px; background:var(--acento); }
+  .section-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(50px, 7vw, 110px);
+    line-height:.95; letter-spacing:-1px;
+    margin-bottom:30px;
+  }
+  .section-sub{
+    font-size:17px; line-height:1.6; color:var(--texto-dim);
+    max-width:600px;
+  }
+
+  /* ============== CONTATOS (cards) ============== */
+  .contatos{ background:var(--grafite-2); }
+  .contatos::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--acento), transparent);
+  }
+  .contatos-head{
+    display:grid; grid-template-columns: 1fr 1fr; gap:60px;
+    align-items:end; margin-bottom:80px;
+  }
+
+  .contacts-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr);
+    gap:24px;
+  }
+
+  .contact-card{
+    background:var(--grafite-3);
+    border:1px solid rgba(255,255,255,.06);
+    padding:36px 32px;
+    position:relative; overflow:hidden;
+    transition:transform .4s, border-color .4s;
+    display:flex; flex-direction:column; gap:24px;
+  }
+  .contact-card::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(37,211,102,.10), transparent 60%);
+    opacity:0; transition:opacity .4s;
+    pointer-events:none;
+  }
+  .contact-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(37,211,102,.3);
+  }
+  .contact-card:hover::before{ opacity:1; }
+
+  .contact-card-top{
+    display:flex; align-items:center; gap:18px;
+  }
+  .contact-avatar{
+    width:64px; height:64px;
+    border:1px solid rgba(37,211,102,.4);
+    background:rgba(37,211,102,.08);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--wpp); flex-shrink:0;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:26px; letter-spacing:1px;
+  }
+  .contact-card-info h3{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:30px; letter-spacing:1px; line-height:1;
+    margin-bottom:6px;
+  }
+  .contact-card-info .role{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--wpp);
+  }
+
+  .contact-number{
+    font-family:'JetBrains Mono', monospace;
+    font-size:24px; color:var(--texto); font-weight:600;
+    letter-spacing:1px;
+    display:flex; align-items:center; gap:14px;
+    padding:18px 0;
+    border-top:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .contact-number::before{
+    content:''; width:8px; height:8px; background:var(--wpp); border-radius:50%;
+    box-shadow:0 0 12px var(--wpp);
+    animation:blink 1.6s infinite;
+    flex-shrink:0;
+  }
+  @keyframes blink{
+    0%,50%{ opacity:1; }
+    51%,100%{ opacity:.3; }
+  }
+
+  .contact-meta{
+    display:flex; flex-direction:column; gap:8px;
+    font-size:13px; color:var(--texto-dim);
+  }
+  .contact-meta-row{
+    display:flex; align-items:center; gap:10px;
+  }
+  .contact-meta-row svg{ color:var(--wpp); flex-shrink:0; }
+
+  .contact-actions{
+    display:flex; gap:12px; margin-top:auto;
+  }
+  .btn-wpp{
+    flex:1; display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:16px 20px;
+    background:var(--wpp); color:#fff;
+    font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    font-size:11px;
+    clip-path:polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+    transition:all .3s;
+  }
+  .btn-wpp:hover{ background:var(--wpp-2); transform:translateY(-2px); }
+  .btn-wpp svg{ transition:transform .3s; }
+  .btn-wpp:hover svg{ transform:translateX(3px); }
+
+  .btn-copy{
+    width:54px; height:54px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,.15);
+    color:var(--texto);
+    display:flex; align-items:center; justify-content:center;
+    transition:all .3s;
+  }
+  .btn-copy:hover{ border-color:var(--wpp); color:var(--wpp); }
+  .btn-copy.copied{ background:var(--wpp); color:#fff; border-color:var(--wpp); }
+
+  /* ============== HORÁRIO ============== */
+  .horario{
+    background:var(--grafite);
+    padding:100px 60px;
+  }
+  .horario-grid{
+    display:grid; grid-template-columns: 1fr 1.4fr;
+    gap:80px; align-items:start;
+  }
+  .horario-left{ position:sticky; top:120px; }
+  .schedule-list{
+    display:flex; flex-direction:column; gap:0;
+  }
+  .schedule-row{
+    display:grid; grid-template-columns: 60px 1fr auto;
+    gap:30px; padding:28px 0;
+    border-top:1px solid rgba(255,255,255,.08);
+    align-items:center;
+    position:relative; overflow:hidden;
+    transition:padding .3s;
+  }
+  .schedule-row:last-child{ border-bottom:1px solid rgba(255,255,255,.08); }
+  .schedule-row::before{
+    content:''; position:absolute; left:-100%; top:0; bottom:0; width:100%;
+    background:linear-gradient(90deg, transparent, rgba(58,169,255,.06), transparent);
+    transition:left .6s;
+  }
+  .schedule-row:hover::before{ left:0; }
+  .schedule-row:hover{ padding-left:16px; }
+  .schedule-day{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; color:var(--acento);
+    letter-spacing:2px; text-transform:uppercase;
+  }
+  .schedule-hours{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:26px; letter-spacing:1px;
+  }
+  .schedule-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    padding:6px 12px;
+    border:1px solid rgba(58,169,255,.3);
+    color:var(--texto-dim);
+  }
+  .schedule-status.open{ color:var(--wpp); border-color:rgba(37,211,102,.4); }
+  .schedule-status.closed{ color:var(--texto-dim); }
+
+  /* ============== CTA FINAL ============== */
+  .cta-final{
+    background:var(--grafite-2);
+    padding:120px 60px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-final::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, rgba(37,211,102,.10), transparent 70%);
+  }
+  .cta-content{ position:relative; z-index:2; max-width:800px; margin:0 auto; }
+  .cta-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(48px, 7vw, 96px);
+    line-height:1; letter-spacing:-1px;
+    margin-bottom:24px;
+  }
+  .cta-title em{ color:var(--wpp); font-style:normal; }
+  .cta-sub{
+    font-size:17px; line-height:1.6; color:var(--texto-dim);
+    margin-bottom:40px;
+  }
+  .cta-buttons{
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  }
+
+  /* ============== FOOTER ============== */
+  .footer{
+    background:var(--grafite);
+    border-top:1px solid rgba(58,169,255,.1);
+    padding:80px 60px 40px;
+  }
+  .footer-top{
+    display:grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+    gap:50px; margin-bottom:60px;
+  }
+  .footer-brand h4{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:30px; letter-spacing:2px; margin-bottom:16px;
+  }
+  .footer-brand p{
+    font-size:14px; line-height:1.7; color:var(--texto-dim);
+    max-width:300px;
+  }
+  .footer-col h5{
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--acento); margin-bottom:20px;
+  }
+  .footer-col ul{ list-style:none; }
+  .footer-col li{ margin-bottom:10px; }
+  .footer-col a{
+    font-size:14px; color:var(--texto-dim);
+    transition:color .3s;
+  }
+  .footer-col a:hover{ color:var(--acento); }
+  .footer-bottom{
+    padding-top:30px; border-top:1px solid rgba(255,255,255,.08);
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:12px; color:var(--texto-dim);
+  }
+  .footer-bottom .heart{ color:var(--acento); }
+
+  /* ============== TOAST ============== */
+  .toast{
+    position:fixed; bottom:30px; left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:var(--wpp); color:#fff;
+    padding:14px 28px;
+    font-size:13px; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+    z-index:1000;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1);
+    clip-path:polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+  }
+  .toast.show{ transform:translateX(-50%) translateY(0); }
+
+  /* ============== REVEAL ============== */
+  .reveal{ opacity:0; transform:translateY(40px); transition:1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.1s; }
+  .reveal-delay-2{ transition-delay:.2s; }
+  .reveal-delay-3{ transition-delay:.3s; }
+  .reveal-delay-4{ transition-delay:.4s; }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width: 1024px){
+    .contatos-head{ grid-template-columns:1fr; gap:30px; }
+    .contacts-grid{ grid-template-columns:1fr; }
+    .horario-grid{ grid-template-columns:1fr; gap:40px; }
+    .horario-left{ position:static; }
+    .footer-top{ grid-template-columns:1fr 1fr; }
+    .section-pad{ padding:100px 30px; }
+    .hero{ padding:160px 30px 100px; }
+    .horario{ padding:80px 30px; }
+    .cta-final{ padding:80px 30px; }
+  }
+  @media (max-width: 640px){
+    .footer-top{ grid-template-columns:1fr; gap:30px; }
+    .footer-bottom{ flex-direction:column; gap:10px; }
+    .contact-card{ padding:28px 22px; }
+    .contact-card-info h3{ font-size:24px; }
+    .contact-number{ font-size:18px; }
+    .schedule-row{ grid-template-columns:50px 1fr; gap:16px; }
+    .schedule-status{ grid-column:1 / -1; justify-self:start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <svg class="loader-shield" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="loaderGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3aa9ff"/>
+        <stop offset="100%" stop-color="#0a3d6b"/>
+      </linearGradient>
+    </defs>
+    <path d="M100 10 L185 40 L185 120 Q185 190 100 210 Q15 190 15 120 L15 40 Z"
+      fill="url(#loaderGrad)" stroke="#3aa9ff" stroke-width="2"/>
+    <text x="100" y="135" text-anchor="middle" fill="#fff"
+      font-family="Bebas Neue" font-size="42" letter-spacing="2">SOS</text>
+  </svg>
+  <div class="loader-text">S<span>O</span>S &nbsp; LAVA &nbsp; <span>CAR</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- NOISE -->
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-brand">
+    <svg class="nav-shield" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 10 L185 40 L185 120 Q185 190 100 210 Q15 190 15 120 L15 40 Z"
+        fill="none" stroke="#3aa9ff" stroke-width="3"/>
+      <text x="100" y="125" text-anchor="middle" fill="#3aa9ff"
+        font-family="Bebas Neue" font-size="42" letter-spacing="2">SOS</text>
+    </svg>
+    <div class="nav-name">SOS LAVA CAR<small>Estética Automotiva</small></div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" class="nav-link">Início</a>
+    <a href="#localizacao" class="nav-link">Localização</a>
+    <a href="#horario" class="nav-link">Horário</a>
+    <a href="contatos.html" class="nav-link active">Contatos</a>
+    <a href="https://maps.app.goo.gl/ZGCnQKQj4iqART6w8" target="_blank" class="nav-cta">Mapa</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">// NOSSOS CONTATOS</div>
+    <h1 class="hero-title">
+      <span class="line"><span>Fale</span></span>
+      <span class="line"><span>direto</span></span>
+      <span class="line"><span>conosco.</span></span>
+    </h1>
+    <p class="hero-sub">
+      Toque no número, envie uma mensagem e agende seu serviço. Atendimento rápido, busca do veículo sem custo e orçamento sem compromisso.
+    </p>
+  </div>
+</section>
+
+<!-- CONTATOS -->
+<section class="contatos section-pad" id="contatos">
+  <div class="contatos-head">
+    <div class="reveal">
+      <div class="section-tag">// WHATSAPP</div>
+      <h2 class="section-title">Números para <span style="color:var(--wpp)">contato</span>.</h2>
+    </div>
+    <p class="section-sub reveal reveal-delay-1">
+      Escolha o responsável pelo serviço que você precisa. Todos atendem pelo WhatsApp — toque para iniciar a conversa agora mesmo.
+    </p>
+  </div>
+
+  <div class="contacts-grid">
+
+    <!-- Contato 1 -->
+    <div class="contact-card reveal" data-phone="5566992215426">
+      <div class="contact-card-top">
+        <div class="contact-avatar">ML</div>
+        <div class="contact-card-info">
+          <h3>Maicon Ludi</h3>
+          <span class="role">// Atendimento Geral</span>
+        </div>
+      </div>
+      <div class="contact-number">+55 (66) 99221-5426</div>
+      <div class="contact-meta">
+        <div class="contact-meta-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Seg a Sáb — 07:30h às 17:30
+        </div>
+        <div class="contact-meta-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Resposta em até 5 minutos
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/5566992215426" target="_blank" class="btn-wpp">
+          CHAMAR
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button class="btn-copy" data-copy="+5566992215426" aria-label="Copiar número">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contato 2 -->
+    <div class="contact-card reveal reveal-delay-1" data-phone="5566992008819">
+      <div class="contact-card-top">
+        <div class="contact-avatar">PH</div>
+        <div class="contact-card-info">
+          <h3>Pedro Henrique</h3>
+          <span class="role">// Atendimento Geral</span>
+        </div>
+      </div>
+      <div class="contact-number">+55 (66) 99200-8819</div>
+      <div class="contact-meta">
+        <div class="contact-meta-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Seg a Sáb — 07:30h às 17:30
+        </div>
+        <div class="contact-meta-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Resposta em até 5 minutos
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/5566992008819" target="_blank" class="btn-wpp">
+          CHAMAR
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button class="btn-copy" data-copy="+5566992008819" aria-label="Copiar número">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contato 3 -->
+    <div class="contact-card reveal reveal-delay-2" data-phone="5566992552762">
+      <div class="contact-card-top">
+        <div class="contact-avatar">FV</div>
+        <div class="contact-card-info">
+          <h3>Fábio Vilarino</h3>
+          <span class="role">// Atendimento Geral</span>
+        </div>
+      </div>
+      <div class="contact-number">+55 (66) 99255-2762</div>
+      <div class="contact-meta">
+        <div class="contact-meta-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Seg a Sáb — 07:30h às 17:30
+        </div>
+        <div class="contact-meta-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Orçamento sem compromisso
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/5566992552762" target="_blank" class="btn-wpp">
+          CHAMAR
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button class="btn-copy" data-copy="+5566992552762" aria-label="Copiar número">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contato 4 -->
+    <div class="contact-card reveal reveal-delay-3" data-phone="5566992085364">
+      <div class="contact-card-top">
+        <div class="contact-avatar">DJ</div>
+        <div class="contact-card-info">
+          <h3>Danyel Januario</h3>
+          <span class="role">// Atendimento Geral</span>
+        </div>
+      </div>
+      <div class="contact-number">+55 (66) 99208-5364</div>
+      <div class="contact-meta">
+        <div class="contact-meta-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Seg a Sáb — 07:30h às 17:30
+        </div>
+        <div class="contact-meta-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M3 13l2-7h14l2 7M5 17v3h2v-3m10 0v3h2v-3"/><circle cx="7.5" cy="13" r="1.5"/><circle cx="16.5" cy="13" r="1.5"/></svg>
+          Atendimento rápido
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/5566992085364" target="_blank" class="btn-wpp">
+          CHAMAR
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <button class="btn-copy" data-copy="+5566992085364" aria-label="Copiar número">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HORÁRIO -->
+<section class="horario" id="horario">
+  <div class="horario-grid">
+    <div class="horario-left reveal">
+      <div class="section-tag">// HORÁRIO DE ATENDIMENTO</div>
+      <h2 class="section-title">Quando estamos <span style="color:var(--acento)">online</span>.</h2>
+      <p class="section-sub">
+        Atendimento flexível para se adaptar à sua rotina.
+      </p>
+    </div>
+
+    <div class="schedule-list">
+      <div class="schedule-row reveal">
+        <div class="schedule-day">SEG</div>
+        <div class="schedule-hours">07:30 — 17:30</div>
+        <div class="schedule-status open">Aberto</div>
+      </div>
+      <div class="schedule-row reveal reveal-delay-1">
+        <div class="schedule-day">TER</div>
+        <div class="schedule-hours">07:30 — 17:30</div>
+        <div class="schedule-status open">Aberto</div>
+      </div>
+      <div class="schedule-row reveal reveal-delay-2">
+        <div class="schedule-day">QUA</div>
+        <div class="schedule-hours">07:30 — 17:30</div>
+        <div class="schedule-status open">Aberto</div>
+      </div>
+      <div class="schedule-row reveal reveal-delay-3">
+        <div class="schedule-day">QUI</div>
+        <div class="schedule-hours">07:30 — 17:30</div>
+        <div class="schedule-status open">Aberto</div>
+      </div>
+      <div class="schedule-row reveal reveal-delay-4">
+        <div class="schedule-day">SEX</div>
+        <div class="schedule-hours">07:30 — 17:30</div>
+        <div class="schedule-status open">Aberto</div>
+      </div>
+      <div class="schedule-row reveal">
+        <div class="schedule-day">SÁB</div>
+        <div class="schedule-hours">07:30 — 17:30</div>
+        <div class="schedule-status open">Aberto</div>
+      </div>
+      <div class="schedule-row reveal reveal-delay-1">
+        <div class="schedule-day">DOM</div>
+        <div class="schedule-hours">Sob agendamento</div>
+        <div class="schedule-status closed">Agendar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="localizacao" id="localizacao" style="background:var(--grafite); padding:100px 60px;">
+  <div class="horario-grid">
+    <div class="horario-left reveal">
+      <div class="section-tag">// NOSSA LOCALIZAÇÃO</div>
+      <h2 class="section-title">Estamos em <span style="color:var(--wpp)">Alta Floresta</span> — MT.</h2>
+      <p class="section-sub">
+        Venha nos visitar ou solicite a busca gratuita do seu veículo. Atendemos em toda a região.
+      </p>
+      <div style="margin-top:30px; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; align-items:flex-start; gap:14px; color:var(--texto-dim); font-size:14px; line-height:1.6;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <strong style="color:var(--texto); display:block; margin-bottom:4px;">Endereço</strong>
+            Marginal, Pôr do Sol, Número 94<br>
+            Bairro Pôr do Sol<br>
+            Alta Floresta — Mato Grosso
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:14px; color:var(--texto-dim); font-size:14px; line-height:1.6;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3aa9ff" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <div>
+            <strong style="color:var(--texto); display:block; margin-bottom:4px;">Horário</strong>
+            Seg a Sáb — 07h às 21h<br>
+            Domingos sob agendamento
+          </div>
+        </div>
+      </div>
+      <a href="https://maps.app.goo.gl/ZGCnQKQj4iqART6w8" target="_blank" class="btn-wpp" style="display:inline-flex; margin-top:36px; padding:18px 30px; font-size:12px;">
+        ABRIR NO GOOGLE MAPS
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="reveal" style="position:relative; border:1px solid rgba(58,169,255,.2); overflow:hidden; aspect-ratio:1.2/1; background:var(--grafite-3);">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.6796580021937!2d-56.063702799999994!3d-9.8772199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93aa310014014493%3A0x722d2a15766159cb!2sSOS%20LAVA%20CAR!5e0!3m2!1spt-BR!2sbr!4v1787760752524!5m2!1spt-BR!2sbr"
+        width="100%" height="100%"
+        style="border:0; filter: invert(0.9) hue-rotate(180deg) saturate(0.6) brightness(0.95);"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Localização SOS Lava Car — Alta Floresta/MT">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="cta-content reveal">
+    <h2 class="cta-title">Pronto para cuidar do seu <em>carro</em>?</h2>
+    <p class="cta-sub">
+      Toque em qualquer número acima, envie uma mensagem e receba seu orçamento em minutos. Simples, rápido e sem compromisso.
+    </p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/5566992215426" target="_blank" class="btn-wpp" style="padding:20px 36px; font-size:12px;">
+        FALAR NO WHATSAPP
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="index.html" class="btn-wpp" style="background:transparent; border:1px solid var(--acento); color:var(--texto); padding:20px 36px; font-size:12px;">
+        VOLTAR AO INÍCIO
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h4>SOS LAVA CAR</h4>
+      <p>Estética automotiva técnica. Produtos termoativados, cuidado real e resultado que se vê.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navegar</h5>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="contatos.html">Contatos</a></li>
+        <li><a href="https://www.instagram.com/soslavacar.af" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Serviços</h5>
+      <ul>
+        <li><a href="index.html#servicos">Lavagem Simples</a></li>
+        <li><a href="index.html#servicos">Higienização</a></li>
+        <li><a href="index.html#servicos">Detalhamento</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="https://wa.me/5566992215426" target="_blank">+55 (66) 99221-5426</a></li>
+        <li><a href="https://wa.me/5566992008819" target="_blank">+55 (66) 99200-8819</a></li>
+        <li><a href="https://wa.me/5566992552762" target="_blank">+55 (66) 99255-2762</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Endereço</h5>
+      <ul>
+        <li><a href="https://maps.app.goo.gl/ZGCnQKQj4iqART6w8" target="_blank">Marginal Pôr do Sol, 94</a></li>
+        <li style="color:var(--texto-dim); font-size:13px; padding-left:0;">Bairro Pôr do Sol</li>
+        <li style="color:var(--texto-dim); font-size:13px; padding-left:0;">Alta Floresta — MT</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SOS Lava Car. Todos os direitos reservados.</span>
+    <span>Feito com <span class="heart">♥</span> para quem cuida do que é seu.</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Número copiado!</div>
+
+<script>
+  // ============== LOADER ==============
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1400);
+  });
+
+  // ============== CURSOR ==============
+  const cursor = document.getElementById('cursor');
+  const cursorDot = document.getElementById('cursorDot');
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursorDot.style.left = mx + 'px';
+    cursorDot.style.top = my + 'px';
+  });
+  function loopCursor(){
+    cx += (mx - cx) * 0.18;
+    cy += (my - cy) * 0.18;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+    requestAnimationFrame(loopCursor);
+  }
+  loopCursor();
+  document.querySelectorAll('a, button, .contact-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+  });
+
+  // ============== NAV SCROLL ==============
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // ============== BURGER ==============
+  const burger = document.getElementById('navBurger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ============== REVEAL ON SCROLL ==============
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ============== CARD HOVER GLOW ==============
+  document.querySelectorAll('.contact-card').forEach(s => {
+    s.addEventListener('mousemove', e => {
+      const r = s.getBoundingClientRect();
+      s.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      s.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // ============== COPY BUTTON ==============
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  document.querySelectorAll('.btn-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const num = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(num);
+      } catch(e) {
+        const t = document.createElement('textarea');
+        t.value = num; document.body.appendChild(t); t.select();
+        document.execCommand('copy'); t.remove();
+      }
+      btn.classList.add('copied');
+      showToast('Número copiado!');
+      setTimeout(() => btn.classList.remove('copied'), 1600);
+    });
+  });
+</script>
+</body>
+</html>
